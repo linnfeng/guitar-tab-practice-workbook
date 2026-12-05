@@ -1,0 +1,56 @@
+name: Publish guitar workbook to Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Build static workbook
+        run: |
+          mkdir -p _site
+          cat > _site/index.html <<'HTML'
+          <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guitar Tab Practice Workbook</title><style>body{font:18px/1.7 system-ui;max-width:900px;margin:40px auto;padding:0 24px;color:#173a32;background:#f5f8f4}h1,h2{line-height:1.25}svg{max-width:100%;height:auto}</style><main><h1>Guitar Tab Practice Workbook</h1><p>A listening-first guide from the AI Guitar Tab Generator team.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 130" role="img" aria-label="Practice workflow: listen, check, then play"><rect width="850" height="130" rx="16" fill="#dcebe5"/><g fill="#173a32" font-family="sans-serif" font-size="24"><text x="35" y="75">1. Listen</text><text x="285" y="75">2. Check the tab</text><text x="600" y="75">3. Play slowly</text></g></svg><h2>From a recorded riff to a playable practice plan</h2>
+          <p>A recording can preserve a musical idea while leaving its fingering a mystery. You might hear the melody clearly but struggle to decide where it belongs on the neck, how long a note lasts, or which chord supports the phrase. Guitar tablature can bridge that gap, but a useful transcription is more than a row of fret numbers. It should help you listen, make comfortable choices, and return to a passage with a clear practice goal. This guide describes a careful workflow for building that kind of reference from recorded audio.</p>
+          <p>Disclosure: we work on <a href="https://aiguitartabgenerator.app/">AI Guitar Tab Generator</a>, the tool discussed here. This is a creator-written educational introduction, not an independent customer review. AI-generated tabs are a starting point for checking and editing, not a guarantee of perfect musical notation. Use your own recordings or audio that you have permission to process, and respect the rights of composers and performers when sharing any resulting arrangement.</p>
+          <h2>Choose a small passage with a clear purpose</h2>
+          <p>Begin by deciding what you want to learn. A four-bar riff, a verse progression, or the first phrase of a solo is easier to evaluate than an entire song. Listen to the section without playing and identify its role: does it carry a melody, support a vocal, or establish a rhythmic groove? That decision changes what matters most. A melodic passage needs accurate pitch and phrasing, while a rhythm part may depend more on chord placement, muted attacks, and the relationship between the guitar and drums.</p>
+          <p>Keep an untouched copy of the original recording. If possible, use a clear local file rather than an already compressed recording of a speaker. The tool accepts common audio formats such as MP3, WAV, M4A, FLAC, and OGG, and offers microphone recording for capturing an idea. A clean solo-guitar take is often easier to interpret than a dense full-band mix. However, a full mix can still provide important context, especially when the timing only makes sense alongside bass and percussion.</p>
+          <h2>Set musical assumptions before judging the result</h2>
+          <p>Tuning is not a cosmetic setting. The same sounding pitch can correspond to different strings and frets, and a transcription based on the wrong tuning may appear unnecessarily awkward. Start with the tuning you actually use. Standard E, Drop D, Eb Standard, Open G, and DADGAD are among the available choices on the website. If the arrangement uses a capo, include that information as well. When the source is uncertain, treat the initial fretboard mapping as a hypothesis and compare it with the sound and the physical instrument.</p>
+          <p>Select full-song or solo-guitar mode to match the material, and choose a playstyle that reflects the part you want to study. These choices do not remove the need for listening. Instead, they give the transcription a more relevant context. A fingerstyle arrangement may contain a bass line and melody that need separate attention; a lead phrase may rely on bends and slides that are difficult to express as isolated note events. Write down those observations before you decide whether a suggested fingering is useful.</p>
+          <h2>Read the tab alongside the recording</h2>
+          <p>Once a transcription appears, resist the temptation to start at full speed. Watch the synchronized six-string tab and listen to a short section. Check the first strong beat, the direction of the melody, and any repeated notes. If those landmarks disagree with what you hear, correct the passage before adding more measures. A tab that looks detailed can still misplace an onset or choose the wrong octave. Visual complexity is not proof of musical accuracy.</p>
+          <p>Chord diagrams offer another view of the harmony. Compare a proposed shape with the notes that are actually audible, remembering that a recording may omit a root or spread a chord across several instruments. A familiar chord name is useful context, but it should not force every note into a standard open-position shape. Sometimes a smaller voicing or two-note fragment describes the guitar part more faithfully. Keep the distinction between the song's harmony and the exact guitar voicing in mind.</p>
+          <h2>Use stems to focus your attention</h2>
+          <p>An isolated guitar stem can make a busy passage easier to inspect. Listen for the beginning and end of each phrase, and compare the stem with the full mix rather than treating either version as infallible. Separation may introduce artifacts or weaken quiet notes. If a sustained sound appears only in the separated version, check whether it belongs to the guitar or is a trace of another instrument. When the full mix makes a rhythm clear but the stem does not, use the full mix as your timing reference.</p>
+          <p>A useful listening cycle is short and repeatable: hear the phrase, sing or hum its contour, inspect the tab, then play it slowly. Humming is not a substitute for notation, but it can expose a wrong interval that your fingers have started to accept by habit. For chords, listen for changes in the bass and the highest note separately. Breaking a dense sound into a few meaningful landmarks is often more effective than trying to verify every detail at once.</p>
+          <h2>Turn suggested positions into comfortable fingering</h2>
+          <p>Several neck positions can produce the same pitch. The best option depends on the surrounding phrase, your reach, the tone you want, and whether a note should ring while another one moves. Use the editor to adjust fret or string choices, then play the preceding and following notes together. A position that feels easy in isolation may cause an awkward shift at the next bar. Conversely, a small initial stretch might keep the rest of the phrase in a comfortable position.</p>
+          <p>Do not assume that difficulty means the transcription is wrong, but do not accept pain as a requirement either. Reduce the tempo, try a neighboring position, and check whether the sound still matches. Separate the notes you are confident about from those you are still testing. A simple annotation in your practice notes can prevent a tentative choice from becoming an unquestioned fact. Your goal is a playable arrangement that supports learning, not a claim to have recovered every movement of the original performer.</p>
+          <h2>Practice timing before increasing speed</h2>
+          <p>Use slower playback and short loops to work on one problem at a time. A two-bar loop might be enough to stabilize a string crossing; a four-bar loop can reveal whether a phrase resolves naturally into the next chord. Start below the tempo at which mistakes become habitual. When you can play a passage consistently, increase speed gradually while keeping the same rhythmic feel. If the rhythm falls apart, return to the last comfortable speed instead of forcing repeated rushed attempts.</p>
+          <p>Pay attention to silence as well as notes. Muted gaps, shortened chord releases, and rests can define a riff more strongly than its pitches. Listen for whether a note ends before the next attack or continues underneath it. Tabs and exported notation may not capture every expressive detail, so your ears remain responsible for the final phrasing. Recording a slow practice take and comparing it with the source can reveal timing differences that are hard to notice while concentrating on your hands.</p>
+          <h2>Export a reference that fits the next task</h2>
+          <p>Choose an export according to how you will use it. PDF is convenient for a music stand or a lesson folder. MIDI can support further editing in compatible music software, while MusicXML can help move notation into a score-oriented workflow. ASCII tab is useful when you need a lightweight text reference. Keep the original audio with your working materials, because a notation file alone may not explain the tone, articulation, or context that made the phrase interesting.</p>
+          <p>The website currently advertises three song transcriptions on signup, using 90 included credits, with generation shown as 30 credits per song. Check the current website for access conditions and pricing rather than assuming those details will remain unchanged. Whatever tool you use, the reliable workflow is the same: choose a manageable passage, establish its musical context, verify the notes against the sound, refine the fingering, and practice deliberately. A useful tab should lead you back to better listening, not replace it.</p>
+          </main></html>
+          HTML
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
